@@ -24,7 +24,6 @@ import java.util.regex.Pattern;
 import org.apache.commons.configuration.HierarchicalConfiguration;
 import org.apache.commons.configuration.XMLConfiguration;
 import org.apache.commons.configuration.reloading.FileChangedReloadingStrategy;
-import org.apache.commons.configuration.tree.xpath.XPathExpressionEngine;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.goobi.beans.Process;
@@ -47,6 +46,7 @@ import de.intranda.goobi.ocr.tei.TEIBuilder;
 import de.intranda.goobi.utils.VocabularyEnricher;
 import de.sub.goobi.config.ConfigPlugins;
 import de.sub.goobi.config.ConfigurationHelper;
+import de.sub.goobi.config.SafeXPathExpressionEngine;
 import de.sub.goobi.export.download.ExportMets;
 import de.sub.goobi.helper.FilesystemHelper;
 import de.sub.goobi.helper.Helper;
@@ -613,7 +613,7 @@ public class WienerLibraryExportPlugin extends ExportMets implements IExportPlug
     private HierarchicalConfiguration getConfig(Process process) {
         String projectName = process.getProjekt().getTitel();
         XMLConfiguration xmlConfig = ConfigPlugins.getPluginConfig(PLUGIN_NAME);
-        xmlConfig.setExpressionEngine(new XPathExpressionEngine());
+        xmlConfig.setExpressionEngine(new SafeXPathExpressionEngine());
         xmlConfig.setReloadingStrategy(new FileChangedReloadingStrategy());
         HierarchicalConfiguration conf = null;
 
